@@ -84,28 +84,26 @@ v9 hit-colour cycle (v9 only)
 - Needs the 2026 game and DFPongController 2.5+. `EVENT_HIT` is experimental in DFPONG API 1.3.
 - Known mismatch in the GitHub v9 file: `paddleColors[0]` is `#30b532`, described in the code as "your starting green" / "the colour set in setup()", but `setup()` still sets `#41fb44`. The first hit therefore goes to index 1 (`#ff7a1a`), and `#30b532` is only reached when the cycle wraps around. The local `colorscope_pong_v9_hit_color.ino` changes `setup()` to `#30b532` (with moveSpeed 11, paddleSize 137, and `setControllerName("Clementine")`); the GitHub v9 file does not.
 
-
 ## 5. Key parameters
 
 | Parameter | Value | Notes |
 | --- | --- | --- |
 | `controllerNumber` | `8` | Jiayi's number |
-| `topAngle` | `-90` | Top of the paddle range |
-| `bottomAngle` | `90` | Bottom of the paddle range |
-| `paddlePosition` initial value | `0` | Middle |
-| `nearValue` | `100` | Proximity threshold; below it the colour is treated as too far and nothing happens |
-| `COLOR_RANGE` | `55` | Colour-distance tolerance; a measured colour counts as a match when its RGB distance from the calibrated colour is below this |
-| `JUMP_TO_END` | `false` (default) | `false` = keep moving while a colour is aligned; `true` = jump straight to the top / bottom |
-| `MOVE_STEP` | `3` | Degrees moved per `loop()` in continuous mode, about 3 degrees every 10 ms |
-| `controller.setMoveSpeed(8)` | `8` | Move speed in the DF Pong library; was 10, changed to 8 in the Settings Builder, slightly slower |
-| `controller.setPlayerColor("#41fb44")` | `#41fb44` | Player colour, bright green |
+| `nearValue` | `400` | Proximity threshold; below it the colour is treated as too far and nothing counts. See Section 8 — this value is known to be too high in some play positions. |
+| `STABLE_LOOPS` | `3` | A colour must classify the same way 3 readings in a row (~30 ms) before it counts, to stop flicker |
+| `ACCEPT_FRACTION` | `0.45` | Tolerance = orange–green separation × 0.45. Smaller is stricter. |
+| `separation` | computed | Distance between the recorded orange and green in R/G–B/G space, computed after green is recorded and again on load from flash |
+| `controller.setPlayerColor("#41fb44")` | `#41fb44` | Player colour, bright green, in both v8 and v9 `setup()` |
+| `controller.setMoveSpeed(8)` | `8` | Move speed in the DF Pong library |
 | `controller.setPaddleSize(111)` | `111` | Paddle height is 111% of normal |
 | `controller.setHitSound("ding")` | `ding` | Hit sound |
 | `controller.setScoreSound("pluck")` | `pluck` | Score sound |
 | `controller.setWinSound("gong")` | `gong` | Win sound |
 | Serial baud rate | `9600` | Serial Monitor for calibration and debugging |
-| `loop()` delay | `10 ms` | Read the colour and send the position once per round |
-| Serial print interval | `200 ms` | Print proximity / RGB / paddle position |
+| `loop()` delay | `10 ms` | Read the sensor and send one control command per round |
+| Serial print interval | `200 ms` | Print proximity / R/G / B/G / sending state |
+| `captureColour()` | 20 readings, 200 ms | Averages R/G and B/G over 20 readings (10 ms apart); at least 15 must be in range (`proximity >= nearValue`), otherwise recording fails |
+
 
 ## 6. Code structure
 
