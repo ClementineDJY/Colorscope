@@ -13,6 +13,8 @@ This version replaces the trial2-based plan. The trial2 draft (dfponggame_trial2
 
 The DF Pong controller hangs from a belt, with two twistable tubes that bring only one colour in front of the sensor at a time: orange = paddle up, green = paddle down, the two colours are never recognised together, and the paddle stops when neither is aligned.
 
+The two colours are never recognised together, and the paddle stops when neither is aligned — in direction mode, using sendControl(UP / DOWN / NEUTRAL).
+
 ## 1. Core idea
 
 ### Physical structure
@@ -27,28 +29,26 @@ The DF Pong controller hangs from a belt, with two twistable tubes that bring on
 
 | Colour aligned with the sensor | Shape | Paddle action |
 | --- | --- | --- |
-| Orange | Triangle | Up |
-| Green | Square | Down |
-| Neither aligned | — | Stays where it is |
-| Both look alike / neither looks alike | — | Stays where it is (the mutual-exclusion check in the code is the fallback) |
+| Orange | Triangle | Up — `sendControl(UP)`, sent every loop while aligned |
+| Green | Square | Down — `sendControl(DOWN)`, sent every loop while aligned |
+| Neither aligned | — | Stop — `sendControl(NEUTRAL)` |
+| Both look alike / neither looks alike | — | Stop — `sendControl(NEUTRAL)` |
 
 ## 2. Hardware
 
 - Board: Feather ESP32 V2
 - Colour / distance sensor: Adafruit APDS9999, I2C wiring SDA 22 / SCL 20, 3V + GND, or via STEMMA QT
-- Libraries: DFPongController 2.4+, NimBLE-Arduino
+- Libraries: DFPongController 2.4+ (2.5+ for the v9 hit-colour event), NimBLE-Arduino 2.x, `Preferences` (built in, for flash storage)
 - Other hardware already installed (not used directly by this version of the code, but part of the same setup): Adafruit LSM6DS IMU, Madgwick angle estimation
-- Calibration button: the Feather's built-in button, `BUTTON`, `INPUT_PULLUP`, pressed = LOW
+- Calibration button: the Feather's SW38 button, `BUTTON`, `INPUT_PULLUP`, pressed = LOW. This is not the reset button.
 
 ## 3. Software basis
 
-This version is not written from scratch; it is an adaptation of trial1:
+This plan describes v8 and v9 from the Colorscope repository, not trial1 / trial2.
 
-- Basis: `dfponggame_trial1_fixed.ino`
-  - The line-271 `padLocation` undeclared error is fixed; the variable is consistently `paddlePosition`
-  - `sendPosition()` is called only once per `loop()`
-  - The old `green > 200 / red > 200` step-by-step movement that fought with `colorControl()` has been removed
-- Changes: see Section 4
+- v8 is the working direction-mode version. Jiayi reported v8 **works**.
+- v9 in the repository is v8 plus the hit-colour cycle only (see Section 4). Its header and Serial banner still say v8 — see Section 8.
+- v8/v9 do not calculate a paddle position. There is no `paddlePosition`, `topAngle`, `bottomAngle`, 
 
 ## 4. Key changes from trial1
 
