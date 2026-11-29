@@ -7,6 +7,8 @@
 - Test game: https://digitalfuturesocadu.github.io/df-pong/game/cc26/?test=1
 - controllerNumber: 8 (Clementine's own number; the 1 in the starters is only a placeholder)
 
+This version replaces the trial2-based plan. The trial2 draft (dfponggame_trial2_belt.ino, position mode with sendPosition(), paddlePosition, topAngle / bottomAngle, COLOR_RANGE 55, nearValue 100, MOVE_STEP 3, JUMP_TO_END) is no longer described here; the file is kept in the folder for reference only.
+
 ## Summary in one sentence
 
 The DF Pong controller hangs from a belt, with two twistable tubes that bring only one colour in front of the sensor at a time: orange = paddle up, green = paddle down, the two colours are never recognised together, and the paddle stops when neither is aligned.
