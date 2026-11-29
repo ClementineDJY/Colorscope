@@ -74,6 +74,16 @@ v8 vs. v9
 | Settings in `setup()` | `#41fb44`, moveSpeed 8, paddleSize 111, ding / pluck / gong | Same as v8: `#41fb44`, moveSpeed 8, paddleSize 111, ding / pluck / gong |
 | Header / Serial banner | v8, `COLORSCOPE PONG v8 (direction mode)` | Still v8, `COLORSCOPE PONG v8 (direction mode)` — not updated |
 
+v9 hit-colour cycle (v9 only)
+
+- `paddleColors[]` (6 colours): `#30b532`, `#ff7a1a`, `#41fb44`, `#ffd60a`, `#00c2ff`, `#ff5da2`.
+- `gameEvent(int event, int value)` runs on every game event. It returns unless the event is `EVENT_HIT`, so wall bounces and the other player's hits do not change the colour.
+- A 250 ms guard (`lastColorChangeAt`) skips hits sooner than 250 ms after the last change, because the DFPONG API 1.3 config can only update every 250 ms.
+- On a hit it moves to the next colour in the list, wrapping back to 0, and calls `controller.setPlayerColor()`.
+- `controller.onGameEvent(gameEvent);` is registered in `setup()` before `controller.begin()`.
+- Needs the 2026 game and DFPongController 2.5+. `EVENT_HIT` is experimental in DFPONG API 1.3.
+- Known mismatch in the GitHub v9 file: `paddleColors[0]` is `#30b532`, described in the code as "your starting green" / "the colour set in setup()", but `setup()` still sets `#41fb44`. The first hit therefore goes to index 1 (`#ff7a1a`), and `#30b532` is only reached when the cycle wraps around. The local `colorscope_pong_v9_hit_color.ino` changes `setup()` to `#30b532` (with moveSpeed 11, paddleSize 137, and `setControllerName("Clementine")`); the GitHub v9 file does not.
+
 
 ## 5. Key parameters
 
