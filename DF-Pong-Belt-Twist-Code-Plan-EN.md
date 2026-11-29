@@ -1,11 +1,11 @@
 # DF Pong — Belt Twist Controller Code Plan-1
 
-Date: 2026-11-17, rewritten 2026-11-28 to describe v8 and v9
-Status: Draft, to be confirmed by testing
-Source: https://github.com/ClementineDJY/Colorscope
-Corresponding code: colorscope_pong_v8.ino (410 lines) and colorscope_pong_v9.ino (422 lines) from that repository
-Test game: https://digitalfuturesocadu.github.io/df-pong/game/cc26/?test=1
-controllerNumber: 8 (Clementine's own number; the 1 in the starters is only a placeholder)
+- Date: 2026-11-17, rewritten 2026-11-28 to describe v8 and v9
+- Status: Draft, to be confirmed by testing
+- Source: https://github.com/ClementineDJY/Colorscope
+- Corresponding code: colorscope_pong_v8.ino (410 lines) and colorscope_pong_v9.ino (422 lines) from that repository
+- Test game: https://digitalfuturesocadu.github.io/df-pong/game/cc26/?test=1
+- controllerNumber: 8 (Clementine's own number; the 1 in the starters is only a placeholder)
 
 ## Summary in one sentence
 
