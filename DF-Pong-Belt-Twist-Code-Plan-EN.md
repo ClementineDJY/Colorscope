@@ -5,7 +5,7 @@
 - Source: https://github.com/ClementineDJY/Colorscope
 - Corresponding code: colorscope_pong_v8.ino (410 lines) and colorscope_pong_v9.ino (422 lines) from that repository
 - Test game: https://digitalfuturesocadu.github.io/df-pong/game/cc26/?test=1
-- controllerNumber: 8 (Clementine's own number; the 1 in the starters is only a placeholder)
+- controllerNumber: 8 (Clementine Jiayi Dong's own number; the 1 in the starters is only a placeholder)
 
 This version replaces the trial2-based plan. The trial2 draft (dfponggame_trial2_belt.ino, position mode with sendPosition(), paddlePosition, topAngle / bottomAngle, COLOR_RANGE 55, nearValue 100, MOVE_STEP 3, JUMP_TO_END) is no longer described here; the file is kept in the folder for reference only.
 
