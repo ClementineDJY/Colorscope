@@ -61,6 +61,20 @@ This plan describes v8 and v9 from the Colorscope repository, not trial1 / trial
 | Movement mode | Jump straight to the top / bottom when a colour is seen | **A switch `JUMP_TO_END` is added**; continuous movement by default, set it to `true` to return to trial1-style jumping |
 | Physical form | Hand-held cards held close to the sensor | **Belt-mounted twistable double tubes**, only one colour aligned at a time |
 
+
+v8 vs. v9
+
+| Item | v8 | v9 (GitHub) |
+| --- | --- | --- |
+| Movement | Direction mode: `sendControl(UP / DOWN / NEUTRAL)` | Same as v8 |
+| Colour recognition | R/G and B/G ratios vs. recorded colours, `STABLE_LOOPS 3` | Same as v8 |
+| Calibration storage | `Preferences`, namespace `"colorscope"` | Same as v8 |
+| Sweep test | Long-press SW38 ~2 s toggles it | Same as v8 |
+| Hit-colour cycle | No | **Yes: `gameEvent()` on `EVENT_HIT`** (see below) |
+| Settings in `setup()` | `#41fb44`, moveSpeed 8, paddleSize 111, ding / pluck / gong | Same as v8: `#41fb44`, moveSpeed 8, paddleSize 111, ding / pluck / gong |
+| Header / Serial banner | v8, `COLORSCOPE PONG v8 (direction mode)` | Still v8, `COLORSCOPE PONG v8 (direction mode)` — not updated |
+
+
 ## 5. Key parameters
 
 | Parameter | Value | Notes |
